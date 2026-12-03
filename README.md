@@ -49,7 +49,7 @@ auto|calculate|display`, `--breakdown`, `--offline`, `--no-cost`, `--compact`,
 | Codex    | `~/.codex/sessions/`                               | JSONL   |
 | OpenCode | `~/.local/share/opencode/opencode.db`              | SQLite  |
 | Kilo     | `~/.local/share/kilo/kilo.db`                      | SQLite  |
-| Devin    | `~/.local/share/devin/cli/sessions.db`             | SQLite  |
+| Devin    | `%APPDATA%\devin\cli\sessions.db` on Windows; `~/.local/share/devin/cli/sessions.db` elsewhere | SQLite  |
 | ZCode    | `~/.zcode/cli/db/db.sqlite`                        | SQLite  |
 | Grok     | `~/.grok/` session `updates.jsonl`                 | JSONL   |
 | Amp      | `~/.config/cliamp/`                                | logs    |

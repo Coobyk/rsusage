@@ -1798,11 +1798,15 @@ impl KiloDb {
 // Devin
 // ---------------------------------------------------------------------------
 
-/// Devin CLI: `~/.local/share/devin/cli/sessions.db`. Per-message usage lives in
+/// Devin CLI: `%APPDATA%\devin\cli\sessions.db` on Windows,
+/// `~/.local/share/devin/cli/sessions.db` elsewhere. Per-message usage lives in
 /// `message_nodes.chat_message.metadata.metrics`; model on the `sessions` row.
 pub struct Devin;
 
 fn devin_db() -> PathBuf {
+    #[cfg(windows)]
+    return paths::roaming_appdata().join("devin/cli/sessions.db");
+    #[cfg(not(windows))]
     xdg_data().join("devin/cli/sessions.db")
 }
 
@@ -2368,6 +2372,15 @@ mod tests {
                 is_fallback: false,
             project: "".into(),
         }
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn devin_db_uses_windows_roaming_appdata() {
+        assert_eq!(
+            devin_db(),
+            crate::paths::roaming_appdata().join("devin/cli/sessions.db")
+        );
     }
 
     #[test]
